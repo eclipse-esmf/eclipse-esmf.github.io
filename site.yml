@@ -68,7 +68,7 @@ asciidoc:
     # The version of the latest SAMM maven artifact
     aspect-meta-model-version: '2.2.0'
     esmf-sdk-version: '2.16.2'
-    esmf-sdk-js-aspect-model-loader-version: '2.3.3'
+    esmf-sdk-js-aspect-model-loader-version: '3.0.0'
     esmf-sdk-py-aspect-model-loader-version: '2.2.1'
     example-ns: com.mycompany@
 
