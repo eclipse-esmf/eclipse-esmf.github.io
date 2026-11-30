@@ -384,7 +384,7 @@ are the attributes of the preceding model element.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">samm:Characteristic.dataType</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">aas:Property.valueType, aas:SubmodelElementList.valueTypeListElement</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Mapped to aas:Property.valueType using a fixed XSD type mapping, where types without explicit mapping default to xsd:string. The dataType of the DataSpecificationIEC61360 in the ConceptDescription is set accordingly, defaulting to STRING. Measure types (REAL_MEASURE, INTEGER_MEASURE) are only used for Quantifiables with a unit, since AAS requires a unit for them (AASc-3a-009); otherwise the corresponding count type (REAL_COUNT, INTEGER_COUNT) is used, including for Enumerations. For collection mappings, typeValueListElement reflects the actual generated child type: the template child&#8217;s type in template mode, or the first generated child&#8217;s type when aspect data is supplied (for example, Property, SubmodelElementCollection, or Blob). Scalar collection data types are mapped to valueTypeListElement using the same XSD type mapping in both template and instance mode; valueTypeListElement is omitted for non-scalar or absent data types. If the element type is an Entity, its URN is used as semanticIdListElement.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mapped to aas:Property.valueType using a fixed XSD type mapping, where types without explicit mapping default to xsd:string. The dataType of the DataSpecificationIEC61360 in the ConceptDescription is set accordingly, defaulting to STRING. Measure types (REAL_MEASURE, INTEGER_MEASURE) are only used for Quantifiables with a unit, since AAS requires a unit for them (AASc-3a-009); otherwise the corresponding count type (REAL_COUNT, INTEGER_COUNT) is used, including for Enumerations. For collection mappings, typeValueListElement reflects the actual generated child type: the template child&#8217;s type in template mode, or the first generated child&#8217;s type when aspect data is supplied (for example, Property, SubmodelElementCollection, or Blob). If aspect data supplies an empty list, the type is derived from the template mapping of the property, since <code>typeValueListElement</code> is mandatory. Scalar collection data types are mapped to valueTypeListElement using the same XSD type mapping in both template and instance mode; valueTypeListElement is omitted for non-scalar or absent data types. If the element type is an Entity, its URN is used as semanticIdListElement.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>samm:Operation</strong></p></td>
@@ -399,7 +399,7 @@ are the attributes of the preceding model element.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../samm-specification/snapshot/characteristics.html#collection-characteristic" class="xref page"><strong>samm-c:Collection</strong></a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">aas:SubmodelElementList, aas:ConceptDescription</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The general remarks to Characteristics apply also to Collection type Characteristics. Properties referencing Collections (including samm-c:List, samm-c:Set, samm-c:SortedSet, and samm-c:TimeSeries) are mapped to SubmodelElementLists. In both template and instance mode, orderRelevant is set to true for samm-c:List, samm-c:SortedSet, and samm-c:TimeSeries, and to false for samm-c:Collection and samm-c:Set. Uniqueness and specific sorting constraints are not represented in AAS beyond this ordered/unordered distinction. When aspect data is supplied and the element type is a scalar, all values are serialized into a single aas:Blob with content type text/plain and comma-separated values.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The general remarks to Characteristics apply also to Collection type Characteristics. Properties referencing Collections (including samm-c:List, samm-c:Set, samm-c:SortedSet, and samm-c:TimeSeries) are mapped to SubmodelElementLists. In both template and instance mode, orderRelevant is set to true for samm-c:List, samm-c:SortedSet, and samm-c:TimeSeries, and to false for samm-c:Collection and samm-c:Set. Uniqueness and specific sorting constraints are not represented in AAS beyond this ordered/unordered distinction. When aspect data is supplied, each scalar collection item is mapped separately (typically to an aas:Property), preserving item boundaries.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../samm-specification/snapshot/characteristics.html#quantifiable-characteristic" class="xref page"><strong>samm-c:Quantifiable</strong></a></p></td>
@@ -474,9 +474,6 @@ However, there are still limitations:</p>
 <li>
 <p>Constraints of samm-c:Trait as well as uniqueness and specific sorting constraints of collections are not represented in AAS; collection ordering is represented by orderRelevant</p>
 </li>
-<li>
-<p>Collections of scalar values are represented as a single aas:Blob when aspect data is supplied</p>
-</li>
 </ul>
 </div>
 </div>
@@ -539,7 +536,7 @@ new AspectModelAasGenerator( aspect, config ).generate( this::outputStreamForNam
 <pre class="highlightjs highlight"><code class="language-maven hljs" data-lang="maven">&lt;dependency&gt;
     &lt;groupId&gt;org.eclipse.esmf&lt;/groupId&gt;
     &lt;artifactId&gt;esmf-aspect-aas-generator&lt;/artifactId&gt;
-    &lt;version&gt;2.16.0&lt;/version&gt;
+    &lt;version&gt;2.16.2&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
 </div>
@@ -547,14 +544,14 @@ new AspectModelAasGenerator( aspect, config ).generate( this::outputStreamForNam
 <div id="tabs-1-gradle-groovy-dsl--panel" class="tabpanel" aria-labelledby="tabs-1-gradle-groovy-dsl">
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation 'org.eclipse.esmf:esmf-aspect-model-aas-generator:2.16.0'</code></pre>
+<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation 'org.eclipse.esmf:esmf-aspect-model-aas-generator:2.16.2'</code></pre>
 </div>
 </div>
 </div>
 <div id="tabs-1-gradle-kotlin-dsl--panel" class="tabpanel" aria-labelledby="tabs-1-gradle-kotlin-dsl">
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation("org.eclipse.esmf:esmf-aspect-model-aas-generator:2.16.0")</code></pre>
+<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation("org.eclipse.esmf:esmf-aspect-model-aas-generator:2.16.2")</code></pre>
 </div>
 </div>
 </div>

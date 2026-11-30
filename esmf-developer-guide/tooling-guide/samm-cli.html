@@ -282,8 +282,8 @@ latest release [on GitHub](<a href="https://github.com/eclipse-esmf/esmf-sdk/rel
 <h2 id="samm-cli-getting-started"><a class="anchor" href="#samm-cli-getting-started"></a>Running the SAMM CLI</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>For the executable jar, call <code>java -jar samm-cli-2.16.0.jar</code> followed by one of the
-following subcommands (e.g., <code>java -jar samm-cli-2.16.0.jar help</code>). In the following
+<p>For the executable jar, call <code>java -jar samm-cli-2.16.2.jar</code> followed by one of the
+following subcommands (e.g., <code>java -jar samm-cli-2.16.2.jar help</code>). In the following
 sections, <code>samm</code> will be used as the command name.</p>
 </div>
 <div class="admonitionblock tip">
@@ -299,7 +299,7 @@ For example, for Bash, you could add the following line to <code>.bashrc</code>:
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">alias samm='java -jar /location/to/samm-cli-2.16.0.jar'</code></pre>
+<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">alias samm='java -jar /location/to/samm-cli-2.16.2.jar'</code></pre>
 </div>
 </div>
 </td>
@@ -443,9 +443,11 @@ of model resolution</a> for more information.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm help aspect validate</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"><a id="aspect-validate"></a> aspect &lt;model&gt; validate</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Validate Aspect Model</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm aspect AspectModel.ttl validate</code></p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"><a id="aspect-validate"></a> aspect &lt;model&gt;&#8230;&#8203; validate</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Validate Aspect Models.<br>
+                                    Each input is loaded and validated independently, including its resolved dependencies.
+                                    Processing stops at the first input that fails validation.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm aspect AspectModel1.ttl AspectModel2.ttl validate</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><em>--custom-resolver</em> : use an external resolver for the resolution of the model elements</p></td>
@@ -867,8 +869,9 @@ of model resolution</a> for more information.</p>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top" rowspan="12"><p class="tableblock"><a id="aspect-to-sql"></a> aspect &lt;model&gt; to sql</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Generate SQL script that sets up a table for data for this Aspect</p></td>
+<td class="tableblock halign-left valign-top" rowspan="14"><p class="tableblock"><a id="aspect-to-sql"></a> aspect &lt;model&gt; to sql</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generate SQL script that sets up a table for data for this Aspect. For
+                                     details about the mapping also see <a href="java-code-generation.html#generating-sql" class="xref page">Generating SQL</a>.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm aspect AspectModel.ttl to sql</code></p></td>
 </tr>
 <tr>
@@ -885,7 +888,8 @@ of model resolution</a> for more information.</p>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>--mapping-strategy, -s</em> : The mapping strategy to use (default: <code>denormalized</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>--mapping-strategy, -s</em> : The mapping strategy to use: <code>denormalized</code> or <code>normalized</code>
+                                     (default: <code>denormalized</code>)</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
@@ -918,9 +922,23 @@ of model resolution</a> for more information.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm aspect AspectModel.ttl to sql --custom-column "column_name STRING NOT NULL COMMENT 'custom'"</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><em>--table-constraint</em> : SQL table constraint inserted verbatim into the CREATE TABLE definition.
-                                     Repeat for multiple constraints. Syntax and referenced columns are not validated; use syntax supported by the selected dialect.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>--custom-columns-for-table</em> : Additional custom column definition(s) for a named table
+                                     following the pattern <code>table_name=columndef[;columndef]</code> where columndef follows the
+                                     pattern <code>column_name DATATYPE [NOT NULL] [COMMENT 'custom']</code>. This is intended to be
+                                     used in conjunction with the <em>normalized</em> mapping strategy.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm aspect AspectModel.ttl to sql --mapping-strategy normalized --custom-columns-for-table "table_name=column_name1 STRING NOT NULL COMMENT 'custom';column_name2 INT NOT NULL"</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>--table-constraint</em> : SQL table constraint inserted verbatim into the CREATE TABLE
+                                     definition. Repeat for multiple constraints. Syntax and referenced columns are not
+                                     validated; use syntax supported by the selected dialect.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm aspect AspectModel.ttl to sql --dialect postgresql --table-constraint "PRIMARY KEY (id)" --table-constraint "CHECK (amount &gt; 0)"</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>--table-constraints-for-table</em> : SQL table constraint(s) inserted verbatim into the
+                                     CREATE TABLE definition for a named table. Specify multiple contraints separated using
+                                     <code>;</code>. This is intended to be used in conjunction with the <em>normalized</em> mapping strategy.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm aspect AspectModel.ttl to sql --mapping-strategy normalized --table-constraints-for-table "table_name=PRIMARY KEY (id);CHECK (amount &gt; 0)"</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" rowspan="5"><p class="tableblock"><a id="aspect-to-aas"></a> aspect &lt;model&gt; to aas</p></td>
@@ -1372,7 +1390,7 @@ paths:
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">java -jar samm-cli-2.16.0.jar aspect <em>AspectModel.ttl</em> to openapi -b "https://www.example.org" -r "/resources/{resourceId}" -p <em>fileLocation</em></code></pre>
+<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">java -jar samm-cli-2.16.2.jar aspect <em>AspectModel.ttl</em> to openapi -b "https://www.example.org" -r "/resources/{resourceId}" -p <em>fileLocation</em></code></pre>
 </div>
 </div>
 <div class="sect2">
@@ -1912,7 +1930,7 @@ is <code>/{tenant-id}/{namespace}/{version}/{aspect-name}</code>, with each plac
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">java -jar samm-cli-2.16.0.jar aspect <em>AspectModel.ttl</em> to asyncapi -ca "123-456/789-012/test/1.0.0/Aspect"</code></pre>
+<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">java -jar samm-cli-2.16.2.jar aspect <em>AspectModel.ttl</em> to asyncapi -ca "123-456/789-012/test/1.0.0/Aspect"</code></pre>
 </div>
 </div>
 <div class="sect2">

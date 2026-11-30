@@ -275,8 +275,8 @@
 <div class="paragraph">
 <p>In certain situations, particularly for test code, it is desirable to programmatically create an
 Aspect Model. For this, the <code>SammBuilder</code> class can be used. It provides static builder methods for
-all model element types, e.g., <code>aspect()</code>, <code>property()</code> and so on. Using the <code>Elements.<strong></code> static
-import allows easy access to predefined model elements such as <code>samm_c.Text</code>. The <code>DataTypes.</strong></code>
+all model element types, e.g., <code>aspect()</code>, <code>property()</code> and so on. Using the <code>Elements.*</code> static
+import allows easy access to predefined model elements such as <code>samm_c.Text</code>. The <code>DataTypes.*</code>
 static import allows access to all valid SAMM data types, such as <code>xsd.integer</code>, <code>xsd.dateTime</code> and
 <code>samm.curie</code>.</p>
 </div>
@@ -351,7 +351,7 @@ tests jar provided by the <code>esmf-aspect-meta-model-java</code> module:</p>
 <pre class="highlightjs highlight"><code class="language-maven hljs" data-lang="maven">&lt;dependency&gt;
     &lt;groupId&gt;org.eclipse.esmf&lt;/groupId&gt;
     &lt;artifactId&gt;esmf-aspect-meta-model-java&lt;/artifactId&gt;
-    &lt;version&gt;2.16.0&lt;/version&gt;
+    &lt;version&gt;2.16.2&lt;/version&gt;
     &lt;classifier&gt;tests&lt;/classifier&gt;
     &lt;type&gt;test-jar&lt;/type&gt;
     &lt;scope&gt;test&lt;/scope&gt;
@@ -362,14 +362,14 @@ tests jar provided by the <code>esmf-aspect-meta-model-java</code> module:</p>
 <div id="tabs-1-gradle-groovy-dsl--panel" class="tabpanel" aria-labelledby="tabs-1-gradle-groovy-dsl">
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation 'org.eclipse.esmf:esmf-aspect-meta-model-java:2.16.0:tests'</code></pre>
+<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation 'org.eclipse.esmf:esmf-aspect-meta-model-java:2.16.2:tests'</code></pre>
 </div>
 </div>
 </div>
 <div id="tabs-1-gradle-kotlin-dsl--panel" class="tabpanel" aria-labelledby="tabs-1-gradle-kotlin-dsl">
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation("org.eclipse.esmf:esmf-aspect-meta-model-java:2.16.0:tests")</code></pre>
+<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation("org.eclipse.esmf:esmf-aspect-meta-model-java:2.16.2:tests")</code></pre>
 </div>
 </div>
 </div>
@@ -407,7 +407,7 @@ assertThat( property )
 </div>
 <div class="paragraph">
 <p>Overloaded <code>assertThat()</code> methods are provided for all Aspect Model Elements, e.g., <code>Aspect</code>,
-<code>Property</code>, <code>Characteristic</code>, <code>Trait</code>, etc., as well as for <code>AspectModel</code> and <code>AspectModel</code>.</p>
+<code>Property</code>, <code>Characteristic</code>, <code>Trait</code>, etc., as well as for <code>AspectModel</code> and <code>AspectModelFile</code>.</p>
 </div>
 </div>
 </div>
@@ -562,7 +562,7 @@ final String fileString = aspectModelFile.sourceRepresentation();</code></pre>
 <pre class="highlightjs highlight"><code class="language-maven hljs" data-lang="maven">&lt;dependency&gt;
     &lt;groupId&gt;org.eclipse.esmf&lt;/groupId&gt;
     &lt;artifactId&gt;esmf-aspect-meta-model-java&lt;/artifactId&gt;
-    &lt;version&gt;2.16.0&lt;/version&gt;
+    &lt;version&gt;2.16.2&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
 </div>
@@ -570,14 +570,14 @@ final String fileString = aspectModelFile.sourceRepresentation();</code></pre>
 <div id="tabs-2-gradle-groovy-dsl--panel" class="tabpanel" aria-labelledby="tabs-2-gradle-groovy-dsl">
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation 'org.eclipse.esmf:esmf-aspect-meta-model-java:2.16.0'</code></pre>
+<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation 'org.eclipse.esmf:esmf-aspect-meta-model-java:2.16.2'</code></pre>
 </div>
 </div>
 </div>
 <div id="tabs-2-gradle-kotlin-dsl--panel" class="tabpanel" aria-labelledby="tabs-2-gradle-kotlin-dsl">
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation("org.eclipse.esmf:esmf-aspect-meta-model-java:2.16.0")</code></pre>
+<pre class="highlightjs highlight"><code class="language-gradle hljs" data-lang="gradle">implementation("org.eclipse.esmf:esmf-aspect-meta-model-java:2.16.2")</code></pre>
 </div>
 </div>
 </div>
