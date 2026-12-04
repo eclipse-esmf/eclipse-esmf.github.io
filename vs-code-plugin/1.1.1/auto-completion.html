@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Auto-Completion and Code Snippets :: Eclipse Semantic Modeling Framework (ESMF)</title>
+    <link rel="canonical" href="https://eclipse-esmf.github.io/vs-code-plugin/auto-completion.html">
+    <meta name="generator" content="Antora 3.0.0">
+    <link rel="stylesheet" href="../../_/css/site.css">
+    <link rel="stylesheet" href="../../_/css/tabs.css">
+    <script>var uiRootPath = '../../_'</script>
+<link rel="apple-touch-icon" sizes="180x180" href="../../_/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../_/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../_/img/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="../../_/img/favicon.ico">
+<link rel="manifest" href="../../_/img/site.webmanifest">
+<link rel="mask-icon" href="../../_/img/safari-pinned-tab.svg" color="#5bbad5">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="theme-color" content="#ffffff">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://eclipse-esmf.github.io">
+        <div class="logo-headline-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+            <defs>
+              <style>
+                .cls-1 {
+                  fill: #fff;
+                }
+              </style>
+            </defs>
+            <g id="Ebene_2" data-name="Ebene 2">
+              <g>
+                <g>
+                  <path class="cls-1" d="M58,742.5h225a326.08,326.08,0,0,1-94.11-184.77H4A505,505,0,0,0,58,742.5Z"/>
+                  <path class="cls-1" d="M1024,557.73H839.18A326.08,326.08,0,0,1,745.07,742.5H970A505,505,0,0,0,1024,557.73Z"/>
+                  <path class="cls-1" d="M121.73,838a513.64,513.64,0,0,0,784.54,0Z"/>
+                  <path class="cls-1" d="M188.82,462.27C212.1,304.36,349,182.73,514,182.73S815.9,304.36,839.18,462.27H1024C999.83,203,780.74,0,514,0S28.17,203,4,462.27Z"/>
+                </g>
+                <ellipse class="cls-1" cx="514" cy="510" rx="232.84" ry="231.82"/>
+              </g>
+            </g>
+          </svg>
+          <span class="docu-title">
+            Eclipse Semantic Modeling Framework (ESMF)
+          </span>
+        </div>
+      </a>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <input id="search-input" type="text" placeholder="Search docs">
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="vs-code-plugin" data-version="1.1.1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="introduction.html">ESMF VS Code Plugin</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="system-requirements.html">System Requirements</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="installation.html">Installation</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="getting-started.html">Getting Started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="features.html">Features</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="auto-completion.html">Auto-Completion and Code Snippets</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="support.html">Support</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="release-notes.html">Release Notes</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">ESMF VS Code Plugin</span>
+    <span class="version">1.1.1</span>
+  </div>
+  <ul class="components">
+    <li class="component">
+      <a class="title" href="../../ame-guide/introduction.html">Aspect Model Editor</a>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../ame-guide/introduction.html">master</a>
+        </li>
+        <li class="version">
+          <a href="../../ame-guide/6.3.0/introduction.html">6.3.0</a>
+        </li>
+        <li class="version">
+          <a href="../../ame-guide/6.2.0/introduction.html">6.2.0</a>
+        </li>
+        <li class="version">
+          <a href="../../ame-guide/6.1.2/introduction.html">6.1.2</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="../../esmf-documentation/index.html">ESMF Documentation</a>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../esmf-documentation/index.html">master</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component is-current">
+      <a class="title" href="../introduction.html">ESMF VS Code Plugin</a>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../introduction.html">master</a>
+        </li>
+        <li class="version is-current">
+          <a href="introduction.html">1.1.1</a>
+        </li>
+        <li class="version">
+          <a href="../1.1.0/introduction.html">1.1.0</a>
+        </li>
+        <li class="version">
+          <a href="../1.0.1/index.html">1.0.1</a>
+        </li>
+        <li class="version">
+          <a href="../1.0.0/index.html">1.0.0</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="../../esmf-developer-guide/index.html">Java SDK and SAMM CLI</a>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../esmf-developer-guide/index.html">master</a>
+        </li>
+        <li class="version">
+          <a href="../../esmf-developer-guide/2.16.3/index.html">2.16.3</a>
+        </li>
+        <li class="version">
+          <a href="../../esmf-developer-guide/2.16.2/index.html">2.16.2</a>
+        </li>
+        <li class="version">
+          <a href="../../esmf-developer-guide/2.16.1/index.html">2.16.1</a>
+        </li>
+        <li class="version">
+          <a href="../../esmf-developer-guide/2.16.0/index.html">2.16.0</a>
+        </li>
+        <li class="version">
+          <a href="../../esmf-developer-guide/2.15.1/index.html">2.15.1</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="../../js-sdk-aml-guide/index.html">JavaScript SDK</a>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../js-sdk-aml-guide/index.html">master</a>
+        </li>
+        <li class="version">
+          <a href="../../js-sdk-aml-guide/3.0.0/index.html">3.0.0</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="../../python-sdk-guide/index.html">Python SDK</a>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../python-sdk-guide/index.html">master</a>
+        </li>
+        <li class="version">
+          <a href="../../python-sdk-guide/2.3.2/index.html">2.3.2</a>
+        </li>
+        <li class="version">
+          <a href="../../python-sdk-guide/2.3.1/index.html">2.3.1</a>
+        </li>
+        <li class="version">
+          <a href="../../python-sdk-guide/2.3.0/index.html">2.3.0</a>
+        </li>
+        <li class="version">
+          <a href="../../python-sdk-guide/2.2.1/index.html">2.2.1</a>
+        </li>
+        <li class="version">
+          <a href="../../python-sdk-guide/2.2.0/index.html">2.2.0</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="../../samm-specification/snapshot/index.html">Semantic Aspect Meta Model</a>
+      <ul class="versions">
+        <li class="version is-latest">
+          <a href="../../samm-specification/snapshot/index.html">snapshot</a>
+        </li>
+        <li class="version">
+          <a href="../../samm-specification/2.2.0/index.html">2.2.0</a>
+        </li>
+        <li class="version">
+          <a href="../../samm-specification/2.1.0/index.html">2.1.0</a>
+        </li>
+        <li class="version">
+          <a href="../../samm-specification/2.0.0/index.html">2.0.0</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../esmf-documentation/index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="introduction.html">ESMF VS Code Plugin</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="auto-completion.html">Auto-Completion and Code Snippets</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">1.1.1</button>
+  <div class="version-menu">
+    <a class="version" href="../auto-completion.html">master</a>
+    <a class="version is-current" href="auto-completion.html">1.1.1</a>
+    <a class="version is-missing" href="../1.1.0/introduction.html">1.1.0</a>
+    <a class="version is-missing" href="../1.0.1/index.html">1.0.1</a>
+    <a class="version is-missing" href="../1.0.0/index.html">1.0.0</a>
+  </div>
+</div>
+  <div class="edit-this-page"><a href="https://github.com/eclipse-esmf/esmf-vs-code-plugin/blob/v1.1.1/documentation/vs-code-plugin/modules/ROOT/pages/auto-completion.adoc">Contribute to this page</a></div>
+  </div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="3">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Auto-Completion and Code Snippets</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Semantic Models extension provides intelligent code completion, pre-built snippet templates, and context-aware value suggestions for authoring <a href="../../samm-specification/snapshot/index.html" class="xref page">SAMM</a> Aspect Models in Turtle (<code>.ttl</code>).
+These features help you write models faster, reduce syntax errors, and explore SAMM constructs effortlessly without memorizing complex syntax.
+This page also describes the keyboard shortcuts (keystrokes) for triggering completion and navigating snippets.
+<br>
+<br></p>
+</div>
+<video src="_attachments/samm-snippets.webm" controls autoplay muted playsinline style="display: block; margin-inline: auto; width: 90%; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3); border-radius: 20px;" aria-label="Snippet and auto-completion demonstration"></video>
+</div>
+</div>
+<div class="sect1">
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works"></a>How It Works</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Completion suggestions appear automatically as you type, or can be triggered manually at any position by pressing <span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span>.</p>
+</div>
+<div id="manual-trigger" class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<span class="keyseq"><kbd>Ctrl</kbd>+<kbd>Space</kbd></span> may already be used by your operating system. In that case, try <span class="keyseq"><kbd>Option</kbd>+<kbd>Esc</kbd></span> on macOS, run <strong>Trigger Suggest</strong> from the Command Palette, or assign a different shortcut to the <strong>Trigger Suggest</strong> command in <strong>Keyboard Shortcuts</strong>.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Context-Aware Filtering:</strong> The editor understands where your cursor is positioned—whether you are in the document header, defining a top-level element, adding attributes inside an element, editing the <code>samm:properties</code> list, or declaring an inline characteristic. Only valid and applicable templates are shown.</p>
+</li>
+<li>
+<p><strong>Automatic Prefix and Version Adaptation:</strong> Snippets dynamically resolve and adapt to the prefixes declared in your document (such as <code>:</code>, <code>samm:</code>, <code>samm-c:</code>, <code>samm-e:</code>, <code>unit:</code>, <code>xsd:</code>) as well as the SAMM version that the document declares. The <code>samm-c:</code> and <code>unit:</code> prefixes are used only when they point to the same SAMM version as <code>samm:</code>. If a document declares more than one SAMM meta-model version, no templates are offered.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Snippet matching is case-insensitive and uses the element or attribute name, plus the additional search keywords listed below. Exact matches appear first, followed by name prefixes, word or CamelCase boundaries, and substring matches. For example, <code>meas</code> finds <code>Measurement</code>, and <code>name</code> finds <code>preferredName</code>. Plain-word attribute searches match name prefixes and word boundaries only; use a declared SAMM prefix to search within a name (e.g., <code>samm:ri</code> finds <code>description</code>).</p>
+</div>
+<div class="paragraph">
+<p>Some snippets also have additional search keywords:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>regex</code> finds the <code>RegularExpressionConstraint</code> templates.</p>
+</li>
+<li>
+<p><code>title</code>, <code>label</code>, or <code>display</code> finds <code>samm:preferredName</code>; <code>summary</code> or <code>documentation</code> finds <code>samm:description</code>; <code>reference</code>, <code>link</code>, or <code>url</code> finds <code>samm:see</code>; and <code>sample</code> finds <code>samm:exampleValue</code>.</p>
+</li>
+<li>
+<p><code>[prop</code> finds property configuration snippets applicable in the current context, and <code>[abstractProperty</code> finds the extended abstract property snippet when the enclosing entity has <code>samm:extends</code>.</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect1">
+<h2 id="snippet-completion"><a class="anchor" href="#snippet-completion"></a>Snippet Completion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Snippets insert complete templates for SAMM elements and their attributes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Placeholder Navigation:</strong> Press <kbd>Tab</kbd> to navigate sequentially between placeholder fields (e.g., element names, descriptions, data types) and <span class="keyseq"><kbd>Shift</kbd>+<kbd>Tab</kbd></span> to jump back to previous placeholders.</p>
+</li>
+<li>
+<p><strong>Choice Dropdowns:</strong> Where applicable, placeholders present a dropdown list of valid choices (such as XSD data types, range bound definitions, or character encodings).</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="document-setup"><a class="anchor" href="#document-setup"></a>Document Setup</h3>
+<div class="paragraph">
+<p>When creating a new Aspect Model file, generate standard namespace prefixes in a single step:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 30%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Trigger Prefix</th>
+<th class="tableblock halign-left valign-top">Template Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>prefix</code> / <code>@prefix</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Prefix Header</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inserts standard <code>@prefix</code> declarations for the local model URN, the SAMM namespace (<code>samm:</code>), characteristics, entities, units, RDF syntax (<code>rdf:</code>), and XML Schema Datatypes (<code>xsd:</code>).</p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="title">Example Result</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-turtle hljs" data-lang="turtle">@prefix : &lt;urn:samm:com.example.namespace:1.0.0#&gt; .
+@prefix samm: &lt;urn:samm:org.eclipse.esmf.samm:meta-model:2.3.0#&gt; .
+@prefix samm-c: &lt;urn:samm:org.eclipse.esmf.samm:characteristic:2.3.0#&gt; .
+@prefix samm-e: &lt;urn:samm:org.eclipse.esmf.samm:entity:2.3.0#&gt; .
+@prefix unit: &lt;urn:samm:org.eclipse.esmf.samm:unit:2.3.0#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the document has no prefix declarations yet, this template also appears when you trigger completion on an empty line. All other templates appear only after the document declares the SAMM meta-model namespace (<code>samm:</code>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="meta-model-elements"><a class="anchor" href="#meta-model-elements"></a>Meta Model Elements</h3>
+<div class="paragraph">
+<p><a href="../../samm-specification/snapshot/meta-model-elements.html" class="xref page">Meta model elements</a> define the primary structure of an Aspect Model. You can invoke these templates at the root level of your Turtle document.</p>
+</div>
+<div class="paragraph">
+<p>Type the trigger word at the start of a new or existing empty line, where a new element would begin (for example <code>Aspect</code>).</p>
+</div>
+<div class="paragraph">
+<p>The templates use the prefixes declared in your document. Besides <code>samm:</code>, every template needs a prefix for your model namespace (usually <code>:</code>). Templates for <code>samm-c:</code> classes also need <code>samm-c:</code>, templates that insert an XSD type (such as <code>xsd:string</code>) need <code>xsd:</code>, and templates that insert a unit (<code>Measurement</code>, <code>Quantifiable</code>, <code>Duration</code>, and <code>Unit</code>) need <code>unit:</code>. Use the template from <a href="#document-setup">Document Setup</a> to create them. If a required prefix is missing, the template is not shown. The same rule applies to the inline and attribute templates in the following sections.</p>
+</div>
+<div class="sect3">
+<h4 id="top-level-definitions"><a class="anchor" href="#top-level-definitions"></a>Top-Level Definitions</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22%;">
+<col style="width: 28%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Trigger Prefix</th>
+<th class="tableblock halign-left valign-top">Template Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Aspect</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Aspect</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Root Aspect definition with preferred name, description, properties, operations, and events.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>property</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Property</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Top-level property referencing a characteristic.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AbstractProperty</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM AbstractProperty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Abstract property definition intended to be implemented or extended by concrete properties.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Entity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Entity</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Structured entity containing a list of properties.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AbstractEntity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM AbstractEntity</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Abstract entity definition intended for specialization.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Operation</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Operation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Operation definition with input parameters and return type.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Event</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Event</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Event declaration with parameters.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Value</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Named constant value instance (e.g., for use in <code>samm-c:Enumeration</code> or <code>samm-c:State</code> value lists).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Unit</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Unit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Custom unit definition with preferred name, symbol, reference unit, and conversion factors.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="property-modifiers-and-inline-properties"><a class="anchor" href="#property-modifiers-and-inline-properties"></a>Property Modifiers and Inline Properties</h4>
+<div class="paragraph">
+<p>When editing the <code>samm:properties ( &#8230;&#8203; )</code> list inside an Aspect or Entity, type <code>[</code> followed by the trigger keyword (e.g., <code>[optional</code>) to insert an inline blank-node property configuration:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22%;">
+<col style="width: 28%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Trigger Prefix</th>
+<th class="tableblock halign-left valign-top">Template Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>[optional</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Optional Property</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marks a property as optional: <code>[ samm:property :propertyName ; samm:optional true ]</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>[payloadName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Property with Payload Name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies a custom JSON/serialized name: <code>[ samm:property :propertyName ; samm:payloadName "payloadKey" ]</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>[notInPayload</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Property Not In Payload</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Excludes an Entity or AbstractEntity property from the payload: <code>[ samm:property :propertyName ; samm:notInPayload true ]</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>[extends</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Extended AbstractProperty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specializes an inherited abstract property in an extending entity (requires <code>samm:extends</code> on the enclosing entity): <code>[ samm:extends :abstractProperty ; samm:characteristic :CharacteristicName ]</code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="characteristics"><a class="anchor" href="#characteristics"></a>Characteristics</h3>
+<div class="paragraph">
+<p><a href="../../samm-specification/snapshot/characteristics.html" class="xref page">Characteristics</a> specify the data type, structure, and constraints of properties. The language server provides snippets both as <strong>standalone top-level definitions</strong> and as <strong>anonymous inline blank nodes</strong> (<code>[ a samm-c:&#8230;&#8203; ]</code>).</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+To insert an anonymous inline characteristic at a characteristic object position (such as <code>samm:characteristic</code>, <code>samm-c:elementCharacteristic</code>, <code>samm-c:baseCharacteristic</code>, <code>samm-c:left</code>, or <code>samm-c:right</code>), type <code>[</code> followed by the characteristic name (e.g., <code>[Characteristic</code> or <code>[Measurement</code>).
+</td>
+</tr>
+</table>
+</div>
+<div class="sect3">
+<h4 id="primitive-and-value-characteristics"><a class="anchor" href="#primitive-and-value-characteristics"></a>Primitive and Value Characteristics</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Trigger</th>
+<th class="tableblock halign-left valign-top">Standalone Template</th>
+<th class="tableblock halign-left valign-top">Inline Template</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Characteristic</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Characteristic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous Characteristic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Standard characteristic with a selectable XSD data type dropdown.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Enumeration</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Enumeration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous Enumeration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Characteristic restricting values to a predefined list of literals.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>State</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM State</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous State</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lifecycle or status definition with allowed values and a default state.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Code</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Code</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous Code</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Classification code or identifier representation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="quantities-measurements-and-durations"><a class="anchor" href="#quantities-measurements-and-durations"></a>Quantities, Measurements, and Durations</h4>
+<div class="paragraph">
+<p>These characteristics refer to <a href="../../samm-specification/snapshot/units.html" class="xref page">units</a> from the SAMM unit catalog.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Trigger</th>
+<th class="tableblock halign-left valign-top">Standalone Template</th>
+<th class="tableblock halign-left valign-top">Inline Template</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Quantifiable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Quantifiable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous Quantifiable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numerical property associated with a physical unit (e.g. length, speed).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Measurement</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Measurement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous Measurement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Measured quantity with an associated measurement unit.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Duration</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Duration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous Duration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Temporal duration with standard time units (e.g., <code>unit:secondUnitOfTime</code>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="collections-and-complex-types"><a class="anchor" href="#collections-and-complex-types"></a>Collections and Complex Types</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Trigger</th>
+<th class="tableblock halign-left valign-top">Standalone Template</th>
+<th class="tableblock halign-left valign-top">Inline Template</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SingleEntity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM SingleEntity</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous SingleEntity</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Characteristic referencing a complex Entity type.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Collection</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Collection</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous Collection</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">General collection of elements referencing an <code>elementCharacteristic</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>List</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM List</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous List</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ordered collection allowing duplicates.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Set</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Set</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous Set</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unordered collection of unique items.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SortedSet</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM SortedSet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous SortedSet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ordered collection of unique items.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TimeSeries</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM TimeSeries</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous TimeSeries</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Temporal sequence of data points.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Trait</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Trait</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous Trait</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extends a base characteristic with one or more constraints.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Either</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Either</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous Either</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disjunctive choice between two characteristics (<code>left</code> or <code>right</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StructuredValue</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM StructuredValue</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous StructuredValue</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compound value constructed from multiple elements with a deconstruction rule.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="constraints"><a class="anchor" href="#constraints"></a>Constraints</h3>
+<div class="paragraph">
+<p><a href="../../samm-specification/snapshot/characteristics.html#constraints" class="xref page">Constraints</a> define validation rules and restrictions on characteristics. They can be declared as standalone top-level elements or as anonymous inline blank nodes under <code>samm-c:constraint</code>:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22%;">
+<col style="width: 28%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Trigger</th>
+<th class="tableblock halign-left valign-top">Standalone Template</th>
+<th class="tableblock halign-left valign-top">Inline Template</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RangeConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM RangeConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous RangeConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric or chronological boundaries (<code>minValue</code>, <code>maxValue</code>, <code>lowerBoundDefinition</code>, <code>upperBoundDefinition</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LengthConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM LengthConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous LengthConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimum and maximum string length or collection cardinality.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RegularExpressionConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM RegularExpressionConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous RegularExpressionConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pattern matching restriction using a regular expression (<code>samm:value "^[A-Z0-9]+$"</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EncodingConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM EncodingConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous EncodingConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Character set encoding limitation (e.g., <code>samm:UTF-8</code>, <code>samm:US-ASCII</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LanguageConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM LanguageConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous LanguageConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Permitted natural language code formatted according to ISO 639-1.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LocaleConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM LocaleConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous LocaleConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Permitted regional locale code formatted according to BCP 47.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FixedPointConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM FixedPointConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM Anonymous FixedPointConstraint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fixed-point decimal number restrictions specifying integer digits and scale.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+When editing the object of <code>samm-c:constraint</code>, type <code>[</code> followed by the constraint name (e.g., <code>samm-c:constraint [RangeConstraint</code>) to insert the anonymous inline constraint <code>[ a samm-c:&#8230;&#8203; ]</code> block with all required fields.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="element-attributes"><a class="anchor" href="#element-attributes"></a>Element Attributes</h3>
+<div class="paragraph">
+<p>Inside an element that already has a SAMM type (for example <code>:speed a samm:Property ;</code>), the extension offers snippets for the attributes (predicates) of that element type. Place the cursor where the next attribute would begin, usually on a new line after a <code>;</code>, and then do one of the following:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Trigger completion manually on an empty line (see <a href="#manual-trigger">how to trigger completion</a>) to list all attributes that fit the element.</p>
+</li>
+<li>
+<p>Type a plain word, such as <code>pref</code> or <code>name</code> for <code>preferredName</code>, or <code>unit</code> for <code>samm-c:unit</code>.</p>
+</li>
+<li>
+<p>Type a declared prefix, such as <code>samm:</code> or <code>samm-c:</code>, optionally followed by a part of the name (e.g., <code>samm:data</code>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Each attribute is inserted with the prefix of its own namespace. For example, <code>samm:dataType</code> uses the <code>samm:</code> prefix and <code>samm-c:unit</code> uses the <code>samm-c:</code> prefix. When you type a prefix, only the attributes of that namespace are shown: <code>samm:</code> lists <code>samm:dataType</code> but not <code>samm-c:unit</code>. While you are still typing the prefix, the word <code>samm</code> finds the attributes of both namespaces, and <code>samm-c</code> finds only the <code>samm-c:</code> attributes.</p>
+</div>
+<div class="sect3">
+<h4 id="attributes-per-element-type"><a class="anchor" href="#attributes-per-element-type"></a>Attributes per Element Type</h4>
+<div class="paragraph">
+<p>Every SAMM element gets <code>samm:preferredName</code>, <code>samm:description</code>, and <code>samm:see</code>. The following table lists the additional attributes for each element type:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Element Type</th>
+<th class="tableblock halign-left valign-top">Additional Attributes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:Aspect</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:properties</code>, <code>samm:operations</code>, <code>samm:events</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:Property</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:characteristic</code>, <code>samm:exampleValue</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:AbstractProperty</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>None</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:Entity</code>, <code>samm:AbstractEntity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:properties</code>, <code>samm:extends</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:Operation</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:input</code>, <code>samm:output</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:Event</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:parameters</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:Value</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:value</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:Unit</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:commonCode</code>, <code>samm:symbol</code>, <code>samm:referenceUnit</code>, <code>samm:conversionFactor</code>, <code>samm:numericConversionFactor</code>, <code>samm:quantityKind</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:Characteristic</code>, <code>samm-c:Code</code>, <code>samm-c:SingleEntity</code>, <code>samm-c:TimeSeries</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:dataType</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:Enumeration</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:dataType</code>, <code>samm-c:values</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:State</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:dataType</code>, <code>samm-c:values</code>, <code>samm-c:defaultValue</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:Collection</code>, <code>samm-c:List</code>, <code>samm-c:Set</code>, <code>samm-c:SortedSet</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:dataType</code>, <code>samm-c:elementCharacteristic</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:Quantifiable</code>, <code>samm-c:Measurement</code>, <code>samm-c:Duration</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:dataType</code>, <code>samm-c:unit</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:Trait</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:baseCharacteristic</code>, <code>samm-c:constraint</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:Either</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:left</code>, <code>samm-c:right</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:StructuredValue</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:dataType</code>, <code>samm-c:deconstructionRule</code>, <code>samm-c:elements</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:LengthConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:minValue</code>, <code>samm-c:maxValue</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:RangeConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:minValue</code>, <code>samm-c:maxValue</code>, <code>samm-c:lowerBoundDefinition</code>, <code>samm-c:upperBoundDefinition</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:RegularExpressionConstraint</code>, <code>samm-c:EncodingConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:value</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:LanguageConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:languageCode</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:LocaleConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:localeCode</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:FixedPointConstraint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:scale</code>, <code>samm-c:integer</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>An attribute that the element already has is not offered again. The exceptions are <code>samm:see</code> and <code>samm-c:constraint</code>, which can appear more than once.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="inserted-code"><a class="anchor" href="#inserted-code"></a>Inserted Code</h4>
+<div class="paragraph">
+<p>Most attribute snippets insert the attribute with a placeholder for its value. Some examples:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 70%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Template Name</th>
+<th class="tableblock halign-left valign-top">Generated Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM preferredName</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:preferredName "${1}"@en ;</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM see</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:see &lt;${1:https://example.com/term/}&gt; ;</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM characteristic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:characteristic :${1:CharacteristicName} ;</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM input</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm:input ( :${1:inputProperty} ) ;</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SAMM unit <em>(in a Measurement)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>samm-c:unit unit:${1:kilometrePerHour} ;</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Some snippets also offer a choice list or a typed literal:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong><code>samm:dataType</code>:</strong> A dropdown with all SAMM data types (XSD types, <code>rdf:langString</code>, and <code>samm:curie</code>). For <code>Quantifiable</code> and <code>Measurement</code>, the dropdown contains only numeric types. For <code>Duration</code>, it starts with the XSD duration types, followed by the numeric types. For <code>Code</code> and <code>StructuredValue</code>, the snippet inserts <code>xsd:string</code>; for <code>SingleEntity</code> and <code>TimeSeries</code>, it inserts a placeholder for an Entity name.</p>
+</li>
+<li>
+<p><strong><code>samm-c:lowerBoundDefinition</code>, <code>samm-c:upperBoundDefinition</code>:</strong> A dropdown with <code>samm-c:AT_LEAST</code> and <code>samm-c:GREATER_THAN</code>, or with <code>samm-c:AT_MOST</code> and <code>samm-c:LESS_THAN</code>.</p>
+</li>
+<li>
+<p><strong><code>samm:value</code> in an <code>EncodingConstraint</code>:</strong> A dropdown with <code>samm:US-ASCII</code>, <code>samm:ISO-8859-1</code>, <code>samm:UTF-8</code>, <code>samm:UTF-16</code>, <code>samm:UTF-16BE</code>, and <code>samm:UTF-16LE</code>.</p>
+</li>
+<li>
+<p><strong>Typed literals:</strong> <code>samm-c:minValue</code> and <code>samm-c:maxValue</code> use <code>xsd:nonNegativeInteger</code> in a <code>LengthConstraint</code>, and an XSD type placeholder with the default <code>xsd:float</code> in a <code>RangeConstraint</code>. <code>samm-c:scale</code> and <code>samm-c:integer</code> use <code>xsd:positiveInteger</code>, and <code>samm:numericConversionFactor</code> uses <code>xsd:double</code>.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The completion service automatically adapts the trailing statement separator (<code>;</code>) to the surrounding Turtle syntax. If the next token already ends the statement (<code>;</code>, <code>.</code>, or <code>]</code>), no separator is added.
+</td>
+</tr>
+</table>
+</div>
+<hr>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="value-completion"><a class="anchor" href="#value-completion"></a>Value Completion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In addition to full code snippets, the extension provides context-aware value completions when editing predicate values:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Data Types (<code>samm:dataType</code>):</strong> Generally suggests standard XSD <a href="../../samm-specification/snapshot/datatypes.html" class="xref page">data types</a> (<code>xsd:string</code>, <code>xsd:integer</code>, <code>xsd:boolean</code>, <code>xsd:decimal</code>, <code>xsd:dateTime</code>, etc.), <code>rdf:langString</code>, <code>samm:curie</code>, and entities defined in the current document. For <code>SingleEntity</code>, suggestions contain predefined SAMM entities (e.g., <code>samm-e:FileResource</code>) and entities from the current document, without primitive datatypes. For <code>TimeSeries</code>, suggestions contain <code>samm-e:TimeSeriesEntity</code> and entities in the current document that directly extend it.</p>
+</li>
+<li>
+<p><strong>Measurement Units (<code>samm-c:unit</code>, <code>samm:referenceUnit</code>):</strong> Search and auto-complete for more than 1,000 standard physical units from the SAMM unit catalog. When editing a <code>Duration</code>, suggestions are filtered to time units, with common units such as seconds, minutes, hours, and days prioritized.</p>
+</li>
+<li>
+<p><strong>MIME Types (<code>samm-e:mimeType</code>):</strong> Quick completion for standard MIME types (e.g., <code>application/json</code>, <code>text/turtle</code>, <code>application/pdf</code>, <code>image/png</code>, <code>model/step</code>) with human-readable format descriptions.</p>
+</li>
+<li>
+<p><strong>Languages and Locales (<code>samm-c:languageCode</code>, <code>samm-c:localeCode</code>):</strong> Full list of ISO 639-1 language codes (with common languages like <code>en</code>, <code>de</code>, <code>fr</code>, <code>es</code> prioritized) and a curated list of common BCP 47 locales (<code>en-US</code>, <code>de-DE</code>, etc.).</p>
+</li>
+<li>
+<p><strong>Bounds (<code>samm-c:lowerBoundDefinition</code>, <code>samm-c:upperBoundDefinition</code>):</strong> Suggests <code>samm-c:AT_LEAST</code> and <code>samm-c:GREATER_THAN</code> for lower bounds, and <code>samm-c:AT_MOST</code> and <code>samm-c:LESS_THAN</code> for upper bounds.</p>
+</li>
+<li>
+<p><strong>Encodings (<code>samm:value</code> under <code>EncodingConstraint</code>):</strong> Suggests standard character sets such as <code>samm:UTF-8</code>, <code>samm:US-ASCII</code>, <code>samm:ISO-8859-1</code>, <code>samm:UTF-16</code>, etc.</p>
+</li>
+<li>
+<p><strong>Characteristics (<code>samm:characteristic</code>, <code>samm-c:elementCharacteristic</code>, <code>samm-c:baseCharacteristic</code>, <code>samm-c:left</code>, <code>samm-c:right</code>):</strong> Auto-completes predefined characteristics (<code>samm-c:Text</code>, <code>samm-c:Timestamp</code>, etc.) and named characteristics defined in the current document. For a <code>SingleEntity</code> or <code>Duration</code> subject, predefined suggestions are restricted to <code>samm-c:SingleEntity</code> or <code>samm-c:Duration</code>, respectively; characteristics from the current document remain available.</p>
+</li>
+<li>
+<p><strong>Booleans (<code>samm:optional</code>, <code>samm:notInPayload</code>):</strong> Suggests <code>true</code> and <code>false</code>.</p>
+</li>
+<li>
+<p><strong>Quantity Kinds (<code>samm:quantityKind</code>):</strong> Suggests quantity kinds from the SAMM unit catalog using the document&#8217;s unit prefix.</p>
+</li>
+<li>
+<p><strong>Inheritance Targets (<code>samm:extends</code>):</strong> For a Property or an inline property configuration in a <code>samm:properties</code> list, suggests abstract properties defined in the current document. For an Entity or AbstractEntity, suggests predefined SAMM entities and entities or abstract entities from the current document. If the subject type is unknown, both kinds of targets are offered.</p>
+</li>
+<li>
+<p><strong>RDF Types (<code>a</code>, <code>rdf:type</code>):</strong> Suggests SAMM core classes, characteristic classes, constraint classes, <code>samm:Unit</code>, and <code>samm:QuantityKind</code>. Inside an anonymous blank node, suggestions are scoped to the enclosing predicate where supported: for example, characteristic classes under <code>samm:characteristic</code>, constraint classes under <code>samm-c:constraint</code>, or <code>samm:Property</code> inside a <code>samm:properties</code> list.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Entity, characteristic, and abstract property references described above are collected from the current Turtle document. These suggestions do not scan other files in the workspace.
+</td>
+</tr>
+</table>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect1">
+<h2 id="inline-completion"><a class="anchor" href="#inline-completion"></a>Inline Completion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In addition to the completion list, the language server offers <em>inline completion</em>: a single, unambiguous suggestion is shown as ghost text at the cursor while you type. Accept it to insert the text.</p>
+</div>
+<div class="paragraph">
+<p>Inline completion is more conservative than the completion list. It only suggests something when there is exactly one valid candidate, so it never guesses between alternatives.</p>
+</div>
+<div class="sect2">
+<h3 id="predicates-with-a-single-object"><a class="anchor" href="#predicates-with-a-single-object"></a>Predicates with a Single Object</h3>
+<div class="paragraph">
+<p>When you type the start of a predicate, the suggestion contains the predicate together with its object, if the document has exactly one valid object for it.</p>
+</div>
+<div class="paragraph">
+<p>The suggestion appears as ghost text: faded text after the cursor that is not yet part of the document.</p>
+</div>
+<pre style="background: #f6f8fa; padding: 0.75em; border-radius: 6px;"><code><span style="color: #990073;">:Engine</span> <span style="color: #0086B3;">a</span> <span style="color: #990073;">samm:Aspect</span> ;
+    <span style="color: #990073;">samm:properties</span> ( <span style="color: #990073;">:coolantTemperature</span> ) ;
+    <span style="color: #990073;">samm:operations</span> ( ) .
+
+<span style="color: #990073;">:coolantTemperature</span> <span style="color: #0086B3;">a</span> <span style="color: #990073;">samm:Property</span> ;
+    <span style="color: #990073;">samm:chara</span><span style="color: #24292e; font-weight: bold;">|</span><span style="color: #8a8a8a; font-style: italic;">cteristic :CoolantTemperature</span> .
+
+<span style="color: #990073;">:CoolantTemperature</span> <span style="color: #0086B3;">a</span> <span style="color: #990073;">samm:Characteristic</span> ;
+    <span style="color: #990073;">samm:dataType</span> <span style="color: #990073;">xsd:int</span> .</code></pre>
+<div class="paragraph">
+<p>Accepting the suggestion inserts <code>samm:characteristic :CoolantTemperature</code>.</p>
+</div>
+<div class="paragraph">
+<p>The following predicates are never completed this way:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>samm:dataType</code>, because it takes one of many data types.</p>
+</li>
+<li>
+<p><code>samm:properties</code>, because it takes a list.</p>
+</li>
+<li>
+<p><code>samm:extends</code>, because the SAMM meta model does not define an expected class for it.</p>
+</li>
+<li>
+<p>Any predicate with several possible objects in the document, such as two characteristics.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="object-values"><a class="anchor" href="#object-values"></a>Object Values</h3>
+<div class="paragraph">
+<p>When you type the start of an object name, the suggestion completes it to a single existing element of the document: a reference to an item you have already defined. The element must be of the expected class or one of its subclasses. Only elements whose name starts with the typed text are considered. The expected class depends on the predicate: for example, <code>samm:characteristic</code> expects characteristics, <code>samm-c:constraint</code> expects constraints. Other types are included the same way, depending on the predicate.</p>
+</div>
+<div class="paragraph">
+<p>Accepting the suggestion inserts <code>:OperatingTemperatureRange</code>. If another element also matches the typed text (for example <code>:OperatingTemperatureRangeWarning</code>), nothing is suggested until the typed text is unambiguous, for example after typing <code>:OperatingTemperatureRangeW</code>.</p>
+</div>
+<div class="paragraph">
+<p>A subclass counts as an instance of its parent class. Every subclass of the expected class is suggested, whether it is a direct or an indirect subclass. For example, <code>samm:characteristic</code> expects a <code>samm:Characteristic</code>, so each of the following types is suggested for it:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>samm-c:Enumeration</code>, a direct subclass of <code>samm:Characteristic</code>.</p>
+</li>
+<li>
+<p><code>samm-c:Quantifiable</code>, a direct subclass of <code>samm:Characteristic</code>.</p>
+</li>
+<li>
+<p><code>samm-c:Measurement</code>, an indirect subclass of <code>samm:Characteristic</code>, through <code>samm-c:Quantifiable</code>.</p>
+</li>
+<li>
+<p><code>samm-c:TimeSeries</code>, an indirect subclass of <code>samm:Characteristic</code>, through <code>samm-c:SortedSet</code> and <code>samm-c:Collection</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The cursor is after <code>:Op</code> in a <code>samm-c:constraint</code> predicate, and the ghost text completes <code>:OperatingTemperatureRange</code>, a <code>samm-c:RangeConstraint</code> defined in the document:</p>
+</div>
+<pre style="background: #f6f8fa; padding: 0.75em; border-radius: 6px;"><code><span style="color: #990073;">:Engine</span> <span style="color: #0086B3;">a</span> <span style="color: #990073;">samm:Aspect</span> ;
+    <span style="color: #990073;">samm:properties</span> ( <span style="color: #990073;">:coolantTemperature</span> ) ;
+    <span style="color: #990073;">samm:operations</span> ( ) .
+
+<span style="color: #990073;">:coolantTemperature</span> <span style="color: #0086B3;">a</span> <span style="color: #990073;">samm:Property</span> ;
+    <span style="color: #990073;">samm:characteristic</span> <span style="color: #990073;">:CoolantTemperature</span> .
+
+<span style="color: #990073;">:CoolantTemperature</span> <span style="color: #0086B3;">a</span> <span style="color: #990073;">samm-c:Measurement</span> ;
+    <span style="color: #990073;">samm:dataType</span> <span style="color: #990073;">xsd:int</span> ;
+    <span style="color: #990073;">samm-c:constraint</span> <span style="color: #990073;">:Op</span><span style="color: #24292e; font-weight: bold;">|</span><span style="color: #8a8a8a; font-style: italic;">eratingTemperatureRange</span> .
+
+<span style="color: #990073;">:OperatingTemperatureRange</span> <span style="color: #0086B3;">a</span> <span style="color: #990073;">samm-c:RangeConstraint</span> ;
+    <span style="color: #990073;">samm-c:minValue</span> <span style="color: #DD1144;">"-20"</span><span style="color: #445588; font-weight: bold;">^^xsd:int</span> ;
+    <span style="color: #990073;">samm-c:maxValue</span> <span style="color: #DD1144;">"90"</span><span style="color: #445588; font-weight: bold;">^^xsd:int</span> .</code></pre>
+<div class="paragraph">
+<p>For <code>samm:dataType</code>, the candidates are the XSD, <code>rdf:</code>, and <code>samm:</code> data types together with the entities and abstract entities defined in the document. A complete data type name such as <code>xsd:int</code> is not extended to a longer name such as <code>xsd:integer</code>.</p>
+</div>
+<div class="paragraph">
+<p>For <code>samm-c:constraint</code>, the candidates are the constraints defined in the document, and every subclass of <code>samm-c:Constraint</code> is suggested as well, such as <code>samm-c:RangeConstraint</code> or <code>samm-c:LengthConstraint</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="when-no-suggestion-is-shown"><a class="anchor" href="#when-no-suggestion-is-shown"></a>When No Suggestion Is Shown</h3>
+<div class="paragraph">
+<p>Inline completion is suppressed in these cases:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The cursor is inside an existing name, for example between <code>Operating</code> and <code>TemperatureRange</code> in <code>:Operating|TemperatureRange</code>.</p>
+</li>
+<li>
+<p>The typed text matches more than one candidate.</p>
+</li>
+<li>
+<p>The statement being edited is not in a position where SAMM expects a predicate or an object.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The subject of the statement being edited is never suggested as its own object.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+If no suggestion appears, keep typing. Inline completion only appears once the typed text matches exactly one candidate.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Like the completion list, inline completion only considers the current Turtle document. It does not scan other files in the workspace.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+If GitHub Copilot is active in Visual Studio Code, it also provides its own inline completion suggestions. These suggestions may be irrelevant or inaccurate for Aspect Models. To show only the suggestions of the SAMM language server, disable the <strong>Ghost Text Suggestions</strong> and <strong>Ghost Text Suggestion for Plain Text</strong> options in the GitHub Copilot settings.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <div class="footer-container">
+      <p>This page was built using the Antora default UI.</p>
+      <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+  </div>
+</footer>
+
+
+<script src="../../_/js/site.js"></script>
+<script src="../../_/js/tabs.js"></script>
+<script src="../../_/js/vendor/lunr.min.js"></script>
+<script src="../../_/js/vendor/search-ui.js" id="search-script" data-site-root-path="../.." data-stylesheet="../../_/css/search.css"></script>
+<script async src="../../search-index.js"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>
